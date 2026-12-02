@@ -12,7 +12,7 @@ android {
         minSdk 24
         targetSdk 36
         versionCode 20
-        versionName "2.10.03j6f"
+        versionName "2.10.04"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -54,9 +54,9 @@ android {
 }
 
 dependencies {
-    implementation 'swisseph:swe:2.10.03j6f'
-    implementation 'swisseph:swe-jyotisa:2.10.03j6f'
-    implementation 'swisseph:swe-android:2.10.03j6f'
+    implementation 'swisseph:swe:2.10.04'
+    implementation 'swisseph:swe-jyotisa:2.10.04'
+    implementation 'swisseph:swe-android:2.10.04'
 
     implementation 'org.apache.commons:commons-lang3:3.21.0'
     implementation 'commons-io:commons-io:2.22.0'
