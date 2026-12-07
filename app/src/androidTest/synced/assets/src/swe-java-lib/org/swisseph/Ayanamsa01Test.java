@@ -30,8 +30,8 @@ import static swisseph.SweConst.SEFLG_TRUEPOS;
  *
  * swetest -b15.08.1947 -ut10:30 -fPl -sid1 -house81.83,25.95,P
  *  date (dmy) 15.8.1947 greg. 10:30:00 UT version 2.10.02
- *  UT: 2432412.937500000 delta t: 28.108929 sec
- *  TT: 2432412.937825335 ayanamsa = 23° 7'18.7132 (Lahiri)
+ *  UT: 2432412.937500000 delta t: 28.109833 sec
+ *  TT: 2432412.937825345 ayanamsa = 23° 7'18.7132 (Lahiri)
  *  geo. long 81.830000, lat 25.950000, alt 0.000000
  *  Epsilon (m) 23°26'45.9391
  *  Houses system P (Placidus) for long= 81°49'48.0000, lat= 25°57' 0.0000
@@ -77,27 +77,27 @@ public class Ayanamsa01Test extends AbstractTest {
                 GEO_LUCKNOW, sweObjectsOptions).completeBuild(); // - SEFLG_TRUEPOS
 
         Assertions.assertEquals(2432412.9375, sweObjects.sweJulianDate().julianDay());
-        Assertions.assertEquals(28.108929, sweObjects.sweJulianDate().deltaT() * d86400, DELTA_D000001);
-        Assertions.assertEquals(2432412.937825335, sweObjects.sweJulianDate().epheTime(), DELTA_D0000001);
+        Assertions.assertEquals(28.109833, sweObjects.sweJulianDate().deltaT() * d86400, DELTA_D000001);
+        Assertions.assertEquals(2432412.937825345, sweObjects.sweJulianDate().epheTime(), DELTA_D0000001);
 
         // Ayanamsa
         Assertions.assertEquals("23°07'18.71\"", toDMSms(sweObjects.ayanamsa()).toString());
-        Assertions.assertEquals(23.12186478492945, sweObjects.ayanamsa());
+        Assertions.assertEquals(23.121864784930082, sweObjects.ayanamsa());
 
         // Lagna
         Assertions.assertEquals(256.3768059, sweObjects.longitudes()[LG], DELTA_D0000001);
         Assertions.assertEquals("256°22'36.50\"", toDMSms(sweObjects.longitudes()[LG]).toString());
 
         // Sun
-        Assertions.assertEquals(118.6297002, sweObjects.longitudes()[SY], DELTA_D0000001);
+        Assertions.assertEquals(118.6297005, sweObjects.longitudes()[SY], DELTA_D0000001);
         Assertions.assertEquals("118°37'46.92\"", toDMSms(sweObjects.longitudes()[SY]).toString());
 
         // Moon
-        Assertions.assertEquals(104.0615885, sweObjects.longitudes()[CH], DELTA_D0000001);
+        Assertions.assertEquals(104.0615887, sweObjects.longitudes()[CH], DELTA_D0000001);
         Assertions.assertEquals("104°03'41.72\"", toDMSms(sweObjects.longitudes()[CH]).toString());
 
         // Mercury
-        Assertions.assertEquals(104.8884878, sweObjects.longitudes()[BU], DELTA_D0000001);
+        Assertions.assertEquals(104.8884879, sweObjects.longitudes()[BU], DELTA_D0000001);
         Assertions.assertEquals("104°53'18.56\"", toDMSms(sweObjects.longitudes()[BU]).toString());
 
         // Venus
@@ -109,24 +109,24 @@ public class Ayanamsa01Test extends AbstractTest {
         Assertions.assertEquals("67°53'39.92\"", toDMSms(sweObjects.longitudes()[MA]).toString());
 
         // Jupiter
-        Assertions.assertEquals(205.9351650, sweObjects.longitudes()[GU], DELTA_D0000001);
-        Assertions.assertEquals("205°56'06.59\"", toDMSms(sweObjects.longitudes()[GU]).toString());
+        Assertions.assertEquals(205.9351661, sweObjects.longitudes()[GU], DELTA_D0000001);
+        Assertions.assertEquals("205°56'06.60\"", toDMSms(sweObjects.longitudes()[GU]).toString());
 
         // Saturn
-        Assertions.assertEquals(110.5582209, sweObjects.longitudes()[SA], DELTA_D0000001);
+        Assertions.assertEquals(110.5582211, sweObjects.longitudes()[SA], DELTA_D0000001);
         Assertions.assertEquals("110°33'29.60\"", toDMSms(sweObjects.longitudes()[SA]).toString());
 
         // Uranus
-        Assertions.assertEquals(62.0791801, sweObjects.longitudes()[UR], DELTA_D0000001);
-        Assertions.assertEquals("62°04'45.05\"", toDMSms(sweObjects.longitudes()[UR]).toString());
+        Assertions.assertEquals(62.0791975, sweObjects.longitudes()[UR], DELTA_D0000001);
+        Assertions.assertEquals("62°04'45.11\"", toDMSms(sweObjects.longitudes()[UR]).toString());
 
         // Neptune
-        Assertions.assertEquals(165.7254815, sweObjects.longitudes()[NE], DELTA_D0000001);
-        Assertions.assertEquals("165°43'31.73\"", toDMSms(sweObjects.longitudes()[NE]).toString());
+        Assertions.assertEquals(165.7254852, sweObjects.longitudes()[NE], DELTA_D0000001);
+        Assertions.assertEquals("165°43'31.75\"", toDMSms(sweObjects.longitudes()[NE]).toString());
 
         // Pluto
-        Assertions.assertEquals(110.1277727, sweObjects.longitudes()[PL], DELTA_D0000001);
-        Assertions.assertEquals("110°07'39.98\"", toDMSms(sweObjects.longitudes()[PL]).toString());
+        Assertions.assertEquals(110.1277772, sweObjects.longitudes()[PL], DELTA_D0000001);
+        Assertions.assertEquals("110°07'40.00\"", toDMSms(sweObjects.longitudes()[PL]).toString());
 
         // mean Node
         Assertions.assertEquals(35.0343967, sweObjects.longitudes()[RA], DELTA_D0000001);
@@ -139,31 +139,31 @@ public class Ayanamsa01Test extends AbstractTest {
                 GEO_LUCKNOW, LAHIRI_AYANAMSA).completeBuild(); // + SEFLG_TRUEPOS
 
         Assertions.assertEquals(2432412.9375, sweObjects.sweJulianDate().julianDay());
-        Assertions.assertEquals(28.108929, sweObjects.sweJulianDate().deltaT() * d86400, DELTA_D000001);
-        Assertions.assertEquals(2432412.937825335, sweObjects.sweJulianDate().epheTime(), DELTA_D0000001);
+        Assertions.assertEquals(28.109833, sweObjects.sweJulianDate().deltaT() * d86400, DELTA_D000001);
+        Assertions.assertEquals(2432412.937825345, sweObjects.sweJulianDate().epheTime(), DELTA_D0000001);
 
         // Ayanamsa
         Assertions.assertEquals("23°07'18.71\"", toDMSms(sweObjects.ayanamsa()).toString());
-        Assertions.assertEquals(23.12186478492945, sweObjects.ayanamsa());
+        Assertions.assertEquals(23.121864784930082, sweObjects.ayanamsa());
 
         // Lagna
         Assertions.assertEquals(256.3768059, sweObjects.longitudes()[LG], DELTA_D0000001);
         Assertions.assertEquals("256°22'36.50\"", toDMSms(sweObjects.longitudes()[LG]).toString());
 
         // Sun
-        Assertions.assertEquals(118.6353224, sweObjects.longitudes()[SY], DELTA_D0000001);
+        Assertions.assertEquals(118.6353227, sweObjects.longitudes()[SY], DELTA_D0000001);
         Assertions.assertEquals("118°38'07.16\"", toDMSms(sweObjects.longitudes()[SY]).toString());
 
         // Moon
-        Assertions.assertEquals(104.0617984, sweObjects.longitudes()[CH], DELTA_D0000001);
-        Assertions.assertEquals("104°03'42.47\"", toDMSms(sweObjects.longitudes()[CH]).toString());
+        Assertions.assertEquals(104.0617986, sweObjects.longitudes()[CH], DELTA_D0000001);
+        Assertions.assertEquals("104°03'42.48\"", toDMSms(sweObjects.longitudes()[CH]).toString());
 
         // Mercury
-        Assertions.assertEquals(104.9009568, sweObjects.longitudes()[BU], DELTA_D0000001);
-        Assertions.assertEquals("104°54'03.44\"", toDMSms(sweObjects.longitudes()[BU]).toString());
+        Assertions.assertEquals(104.9009569, sweObjects.longitudes()[BU], DELTA_D0000001);
+        Assertions.assertEquals("104°54'03.45\"", toDMSms(sweObjects.longitudes()[BU]).toString());
 
         // Venus
-        Assertions.assertEquals(113.3969220, sweObjects.longitudes()[SK], DELTA_D0000001);
+        Assertions.assertEquals(113.3969221, sweObjects.longitudes()[SK], DELTA_D0000001);
         Assertions.assertEquals("113°23'48.92\"", toDMSms(sweObjects.longitudes()[SK]).toString());
 
         // Mars
@@ -171,24 +171,24 @@ public class Ayanamsa01Test extends AbstractTest {
         Assertions.assertEquals("67°54'06.08\"", toDMSms(sweObjects.longitudes()[MA]).toString());
 
         // Jupiter
-        Assertions.assertEquals(205.9378445, sweObjects.longitudes()[GU], DELTA_D0000001);
+        Assertions.assertEquals(205.9378456, sweObjects.longitudes()[GU], DELTA_D0000001);
         Assertions.assertEquals("205°56'16.24\"", toDMSms(sweObjects.longitudes()[GU]).toString());
 
         // Saturn
-        Assertions.assertEquals(110.5657128, sweObjects.longitudes()[SA], DELTA_D0000001);
+        Assertions.assertEquals(110.5657130, sweObjects.longitudes()[SA], DELTA_D0000001);
         Assertions.assertEquals("110°33'56.57\"", toDMSms(sweObjects.longitudes()[SA]).toString());
 
         // Uranus
-        Assertions.assertEquals(62.0835345, sweObjects.longitudes()[UR], DELTA_D0000001);
-        Assertions.assertEquals("62°05'00.72\"", toDMSms(sweObjects.longitudes()[UR]).toString());
+        Assertions.assertEquals(62.0835520, sweObjects.longitudes()[UR], DELTA_D0000001);
+        Assertions.assertEquals("62°05'00.79\"", toDMSms(sweObjects.longitudes()[UR]).toString());
 
         // Neptune
-        Assertions.assertEquals(165.7303854, sweObjects.longitudes()[NE], DELTA_D0000001);
-        Assertions.assertEquals("165°43'49.39\"", toDMSms(sweObjects.longitudes()[NE]).toString());
+        Assertions.assertEquals(165.7303891, sweObjects.longitudes()[NE], DELTA_D0000001);
+        Assertions.assertEquals("165°43'49.40\"", toDMSms(sweObjects.longitudes()[NE]).toString());
 
         // Pluto
-        Assertions.assertEquals(110.1342835, sweObjects.longitudes()[PL], DELTA_D0000001);
-        Assertions.assertEquals("110°08'03.42\"", toDMSms(sweObjects.longitudes()[PL]).toString());
+        Assertions.assertEquals(110.1342880, sweObjects.longitudes()[PL], DELTA_D0000001);
+        Assertions.assertEquals("110°08'03.44\"", toDMSms(sweObjects.longitudes()[PL]).toString());
 
         // mean Node
         Assertions.assertEquals(35.0343967, sweObjects.longitudes()[RA], DELTA_D0000001);

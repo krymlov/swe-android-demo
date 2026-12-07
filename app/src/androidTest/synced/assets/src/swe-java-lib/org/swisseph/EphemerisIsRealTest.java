@@ -12,13 +12,13 @@ import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.swisseph.android.TestFiles.ephePath;
+import static org.swisseph.AbstractTest.EPHE_PATH;
 import static swisseph.SweConst.*;
 
 /**
  * Guards against the whole suite silently degrading to Moshier.
  * <p>
- * {@code ephePath()} is the relative path {@code "ephe"}, resolved against each module's own
+ * {@code EPHE_PATH} is the relative path {@code "ephe"}, resolved against each module's own
  * working directory, so a module simply without that folder still runs green - the native
  * engine falls back to Moshier without a word. That is not hypothetical: {@code swe-jyotisa-meta}
  * and {@code jyotisa-support} were both in exactly that state until 2026-08-16 - no
@@ -37,7 +37,7 @@ class EphemerisIsRealTest extends AbstractTest {
 
     @Test
     void epheFolderShipsTheSwissEphemerisFiles() {
-        final File ephe = new File(ephePath());
+        final File ephe = new File(EPHE_PATH);
         assertTrue(ephe.isDirectory(), "missing ephemeris folder: " + ephe.getAbsolutePath()
                 + " - without it every chart silently drops to Moshier precision");
         for (String required : new String[]{"sepl_18.se1", "semo_18.se1", "sefstars.txt"}) {

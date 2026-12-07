@@ -43,6 +43,18 @@ public final class TestFiles {
     private TestFiles() {
     }
 
+    /**
+     * @return a writable folder that stands for the desktop's {@code target}: on the device the working
+     * folder is {@code /}, which is read-only, so the synced tests write their build output here
+     */
+    public static synchronized String target() {
+        final File dir = new File(new File(getInstrumentation().getTargetContext().getFilesDir(), ROOT), "target");
+        if (!dir.isDirectory() && !dir.mkdirs()) {
+            throw new UncheckedIOException(new IOException("cannot create " + dir));
+        }
+        return dir.getAbsolutePath();
+    }
+
     /** @return absolute path of the extracted {@code ephe} folder (sepl/semo 00..18, fixed stars) */
     public static String ephePath() {
         return dir("ephe").getAbsolutePath();

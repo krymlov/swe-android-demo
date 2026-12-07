@@ -15,8 +15,6 @@ import org.swisseph.api.ISweGeoLocation;
 import org.swisseph.app.SweGeoLocation;
 import swisseph.SwissEph;
 
-import static org.swisseph.android.TestFiles.ephePath;
-
 /**
  * @author Yura Krymlov
  * @version 1.0, 2021-02
@@ -25,6 +23,12 @@ import static org.swisseph.android.TestFiles.ephePath;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.MethodName.class)
 public abstract class AbstractTest {
+    /**
+     * Ephemeris folder of the tests (C, Java and swetest alike): system property {@code swe.ephe},
+     * which the pom sets to {@code $SWISSEPH_HOME/ephe} (swisseph-2026).
+     */
+    public static final String EPHE_PATH = org.swisseph.android.TestFiles.ephePath();
+
     protected static final ThreadLocal<ISwissEph> SWISS_EPHS = new ThreadLocal<>();
     protected static final ThreadLocal<ISwissEph> SWEPH_EXPS = new ThreadLocal<>();
 
@@ -39,11 +43,11 @@ public abstract class AbstractTest {
 
 
     protected static ISwissEph newSwissEph() {
-        return new SwissEph(ephePath());
+        return new SwissEph(EPHE_PATH);
     }
 
     protected static ISwissEph newSwephExp() {
-        return new SwephNative(ephePath());
+        return new SwephNative(EPHE_PATH);
     }
 
     public static ISwissEph getSwissEph() {
